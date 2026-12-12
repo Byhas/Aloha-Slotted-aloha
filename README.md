@@ -16,14 +16,26 @@ Under the classical Poisson offered-load model, with offered traffic G:
 
 These are theoretical reference values, not measured results from this repository.
 
-## Explore the project
+## Run the simulation
 
-Review the original implementation in the repository before running it. Execution instructions and validation of the implementation are pending.
+Use Python 3. No third-party packages are required.
 
-## Roadmap
+```sh
+python aloha_simulation.py --load 0.5 --slots 100000 --seed 42
+```
 
-- [ ] Verify implementation against theoretical throughput
-- [ ] Add throughput curves and reproducible experiments
-- [ ] Add automated tests
+The two protocols share a seeded sequence of Poisson arrivals. Throughput is
+the number of successful transmissions per packet time. Pure ALOHA loses
+packets whose transmission intervals overlap. Slotted ALOHA succeeds in
+slots that contain exactly one arrival.
+
+```csv
+Protocol,Simulated throughput,Theoretical throughput
+Pure ALOHA,0.183500,0.183940
+Slotted ALOHA,0.304660,0.303265
+```
+
+Change `--load` to compare traffic levels, or increase `--slots` to reduce
+sampling variation. The seed fixes the generated arrival sequence.
 
 [Back to portfolio](https://github.com/Byhas)
