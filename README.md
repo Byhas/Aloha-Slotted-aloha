@@ -38,4 +38,12 @@ Slotted ALOHA,0.304660,0.303265
 Change `--load` to compare traffic levels, or increase `--slots` to reduce
 sampling variation. The seed fixes the generated arrival sequence.
 
+## Run the tests
+
+```sh
+python -m unittest -v test_aloha_simulation
+```
+
+The tests check repeatability with a fixed seed and collision handling across slot and measurement-window boundaries.
+
 [Back to portfolio](https://github.com/Byhas)
